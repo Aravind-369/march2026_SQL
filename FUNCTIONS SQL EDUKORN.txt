@@ -1,0 +1,254 @@
+FUNCTIONS:
+
+additions 
+
+create or replace function addition(a number, b number)
+return number 
+is 
+begin 
+    return a+b; 
+end;
+/
+select addition(10,20) 
+
+===============================================================================
+subtraction:
+
+create or replace function subtraction(a number , b number)
+RETURN NUMBER
+IS
+BEGIN
+    return a-b;
+end;
+/ 
+select subtraction(10,5)
+================================================================================
+
+here using conditions:
+
+create or replace function conditions(a number, b number, op VARCHAR2)
+return number 
+is 
+BEGIN
+    if op = 'add' then 
+        return a+b;
+    elsif op = 'mul' then 
+        return a*b; 
+    else 
+        return null; 
+    end if; 
+end;
+/
+select conditions(10,5,'mul') from dual;
+select conditions(10,5,'add') from dual;
+==================================================================================
+even or odd:
+
+create or replace function even_num(a number)
+return varchar2 
+IS
+BEGIN
+    if mod(a,2)=0 then 
+        return 'even';
+    else 
+        return 'odd';
+    end if;
+end;
+/ 
+select even_num(10) from dual;
+========================================================================================
+max number:
+
+create or replace function max_num(a number, b number)
+return number
+IS
+BEGIN
+    if a > b then
+        return a;
+    else 
+        return b;
+    end if;
+end;
+/
+select max_num(10,20) 
+
+
+
+create or replace function max_num(a number, b number)
+return VARCHAR2
+IS
+BEGIN
+    if a > b then
+        return 'a is max';
+    else 
+        return 'b is max';
+    end if;
+end;
+/
+select max_num(10,20) 
+========================================================================================
+
+factorial query:
+
+create or replace function fact_num(n number)
+return NUMBER
+is 
+    fact number:=1;
+BEGIN
+    for i in 1..n loop 
+        fact := fact*i;
+    end loop; 
+    return fact;
+end;
+/
+select fact_num(5) 
+
+======================================================================================== 
+count of length:
+
+create or replace function len_count(n VARCHAR2)
+return NUMBER
+is 
+BEGIN
+    return length(n);
+end;
+/
+select len_count('Aravind')
+
+==========================================================================================
+palindrome in string:
+
+create or replace function str_reverse(n VARCHAR2)
+return VARCHAR2
+is
+    rev VARCHAR2(20) := '';
+BEGIN
+    for i in reverse 1..length(n) loop
+        rev := rev || substr(n,i,1);
+    end loop; 
+
+    if rev = n THEN
+        return 'n is palindrome';
+    else
+        return 'n is not palindrome';
+    end if;
+end;
+/
+select str_reverse('madam')
+
+===============================================================================================
+reverse a string:
+
+create or replace function rev_str(n VARCHAR2)
+return VARCHAR2
+IS
+
+    rev VARCHAR2(20) := '';
+BEGIN 
+    for i in reverse 1..length(n) LOOP
+        rev := rev || substr(n,i,1);
+    end loop;
+    return rev;
+end;
+/
+select rev_str('aravind')
+===========================================================================================
+text changes lower:
+
+create or replace function lower_letter(n varchar2)
+return VARCHAR2 
+is 
+BEGIN
+    return lower(n);
+end;
+/
+select lower_letter('ArAvINd')
+==================================================================================================
+text changes to upper:
+
+create or replace function upper_char(n VARCHAR2)
+return VARCHAR2
+AS
+BEGIN
+    return upper(n);
+end;
+/
+select upper_char('aravind') 
+=============================================================================================
+current date :
+
+create or replace function curr_date
+return date 
+AS
+BEGIN
+    return sysdate;
+end;
+/
+select curr_date()
+==========================================================================================
+date of birth:
+
+create or replace function date_of_birth(bod date)
+return decimal
+AS 
+BEGIN
+    return months_between(sysdate,bod)/12 ;
+end;
+/
+select date_of_birth('19-aug-2003') as dob
+============================================================================================
+simple interest:
+
+create or replace function simple_interest(p number, t  number,r number)
+return NUMBER
+AS 
+begin 
+    return (p*t*r)/100;
+end;
+/
+select simple_interest(10,5,10)
+==========================================================================================
+area of circle:
+
+create or replace function area_c(r number)
+return NUMBER
+AS 
+BEGIN
+    return 3.14*r*r;
+end;
+/
+select area_c(5)
+==========================================================================================
+salary hike :
+
+create or replace function salary_h(sal number, per number)
+return NUMBER
+AS 
+begin 
+    return sal+(sal*per/100);
+end;
+/
+select salary_h(10000,12)
+==========================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,278 @@
+PROCEDURES:
+
+print hello world:
+
+create or replace PROCEDURE hello_w 
+AS 
+BEGIN
+    dbms_output.put_line(' hello world');
+end;
+/
+EXECUTE hello_w; 
+==================================================================
+print a  number:
+
+create or replace PROCEDURE p_num(n number)
+AS 
+BEGIN
+    dbms_output.put_line('number :' || n);
+end;
+/
+EXECUTE p_num(3);
+===================================================================
+addition:
+create or replace PROCEDURE add_num(a number,b number)
+AS 
+    c number;
+BEGIN
+    c := a+b; 
+    dbms_output.put_line('sum :' || c);
+end;
+/
+EXECUTE add_num(4,5);
+=========================================================================
+substraction:
+
+create or replace PROCEDURE sub_num(a number,b number)
+AS 
+    c number;
+BEGIN 
+    c := a-b;
+    dbms_output.put_line('sum :' || c);
+end;
+/
+EXECUTE sub_num(4,5) 
+==============================================================================
+multiplication:
+
+create or replace PROCEDURE mul_num(a number,b number)
+AS 
+BEGIN 
+    dbms_output.put_line('sum :' || a*b);
+end;
+/
+EXECUTE mul_num(4,5)
+============================================================================
+division:
+create or replace PROCEDURE div_num(a number,b number)
+AS 
+BEGIN 
+    dbms_output.put_line('sum :' || a/b);
+end;
+/
+EXECUTE div_num(4,5)
+============================================================================
+7. Employee Insert Procedure
+
+create or replace PROCEDURE p_emp2(p_emp_id number,p_ename varchar2,p_sal number)
+is 
+BEGIN
+    insert into emp2(emp_id,ename,sal)
+    VALUES(p_emp_id,p_ename,p_sal);
+    
+end;
+/
+EXECUTE p_emp2(102,'malli',60000);
+EXECUTE p_emp2(103,'chandu',5000); 
+EXECUTE p_emp2(104,'bablu',50000);
+====================================================================================
+-- 8. Employee Update Salary
+
+create or replace PROCEDURE u_sal(p_emp_id number,p_sal number)
+is 
+BEGIN
+    update emp2 set sal = p_sal 
+    where emp_id = p_emp_id ;
+end;
+/
+EXECUTE u_sal(102,70000);
+EXECUTE u_sal(103,50000);
+===================================================================================
+-- 9. Employee Delete Procedure
+
+CREATE or REPLACE PROCEDURE del_value(p_emp_id number)
+is
+BEGIN 
+    delete from emp2 where emp_id=p_emp_id;
+end;
+/
+EXECUTE del_value(101);
+
+select * from emp2;
+===================================================================================
+-- 10. Print Current Date
+
+create or replace PROCEDURE cu_date
+IS
+BEGIN
+    dbms_output.put_line('current date:' || SYSDATE);
+end;
+/
+EXECUTE cur_date;
+=================================================================================
+-- 11. Even or Odd Procedure
+
+create or replace PROCEDURE if_cond(a number)
+IS
+BEGIN 
+    if mod(a,2)=0 THEN
+        dbms_output.put_line('it is even:' || a);
+    else
+        dbms_output.put_line('it is odd:' || a);
+    end if;
+end;
+/
+EXECUTE if_cond(5);
+==================================================================================
+-- 12. Factorial Procedure
+
+create or replace PROCEDURE fac_num(a NUMBER)
+is 
+    coun number := 1;
+BEGIN
+    for i in 1..a loop
+        coun := coun*i;
+    end loop;
+    dbms_output.put_line('factorial :' || coun);
+end;
+/
+EXECUTE fac_num(5);
+====================================================================================
+-- 13. Loop Numbers Procedure
+
+create or replace PROCEDURE for_num(a number)
+IS
+BEGIN
+    for i in 1..a loop
+        dbms_output.put_line(i);
+    end loop;
+end;
+/
+EXECUTE for_num(10);
+==================================================================================
+-- 14. Print Employee Count
+
+create or replace PROCEDURE for_numb(a number)
+IS
+    total number := 0;
+BEGIN
+    for i in 1..a loop
+        total := total+i;
+    end loop;
+    dbms_output.put_line(total);
+end;
+/
+execute for_numb(10);
+==================================================================================
+
+-- 15. Print Employee Salary
+
+create or replace PROCEDURE salemp(p_emp_id number)
+IS
+    salary number;
+BEGIN
+    select sal into salary from emp2 where emp_id=p_emp_id;
+    dbms_output.put_line(salary);
+end;
+/
+EXECUTE sal_emp(102);
+=================================================================================
+-- 16. String Reverse Procedure
+
+===============================================================================
+length of the string:
+
+create or replace PROCEDURE rev(a varchar2)
+IS
+  
+BEGIN
+    
+    dbms_output.put_line(LENGTH(a));
+end;
+/
+EXECUTE rev('aravind');
+==================================================================================
+
+string change to upper case:
+
+create or replace PROCEDURE rev(a varchar2)
+IS
+  
+BEGIN
+    
+    dbms_output.put_line(upper(a));
+end;
+/
+EXECUTE rev('aravind');
+======================================================================================
+
+string change to lower case:
+
+create or replace PROCEDURE rev(a varchar2)
+IS
+  
+BEGIN
+    
+    dbms_output.put_line(lower(a));
+end;
+/
+EXECUTE rev('ARAVIND');
+
+=======================================================================================
+
+-- 19. Bonus Calculation Procedure
+
+create or replace PROCEDURE b_sal(sal number, bouns number)
+is 
+    boun number;
+    total number;
+BEGIN
+    boun := sal * bouns/100;
+    total := sal+boun;
+    dbms_output.put_line(total);
+end;
+/
+EXECUTE b_sal(20000,20);
+======================================================================================
+-- 20. Swap Two Numbers Procedure
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

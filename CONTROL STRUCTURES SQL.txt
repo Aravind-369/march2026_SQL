@@ -1,0 +1,196 @@
+CONTROL STRUCTURES:
+
+DECLARE
+    a NUMBER:=10;
+begin: 
+    IF a > 5 then
+        dbms_output.put_line('1:greather than 5');
+    end IF;
+end;
+
+
+DECLARE
+    a NUMBER:=5;
+begin 
+    if a > 5 then
+        dbms_output.put_line('1:greather than 5');
+    elsif a >= 5 then
+        dbms_output.put_line('2:greather than equal to 5');
+    else
+        dbms_output.put_line('3:less than 5');
+    end if;
+end;
+/
+
+DECLARE
+    a number:=9;
+BEGIN
+    if mod(a,2)=0 THEN
+        dbms_output.put_line('1:a is even');
+    ELSE
+        dbms_output.put_line('2:a is odd');
+    end if;
+END;
+/ 
+
+DECLARE
+    salary number:= 50000;
+BEGIN
+    if salary >= 50000 THEN
+        dbms_output.put_line('1:high paying salary');
+    ELSIF salary >=30000 THEN
+        DBMS_OUTPUT.PUT_LINE('2:mid range');
+    ELSE 
+        DBMS_OUTPUT.PUT_LINE('3:basic salary');
+    
+    END IF;
+END;
+/
+
+
+DECLARE
+    a number:=10;
+BEGIN
+    IF mod(a, 2)!=0 THEN 
+        dbms_output.put_line('1: a is odd');
+    ELSE
+        dbms_output.put_line('2: a is even');
+    end if; 
+end;
+/ 
+
+
+DECLARE
+    a number:=10;
+BEGIN
+    for i in 1..a loop 
+        dbms_output.put_line(i);
+    end loop;
+end;
+/
+
+DECLARE
+    a number:=10;
+BEGIN
+    for i in reverse 1..a loop
+        dbms_output.put_line(i);
+    end loop;
+end;
+/
+
+DECLARE
+    a number:=10; 
+BEGIN
+    for i in 1..a loop
+        if mod(i,2)=0 THEN
+            dbms_output.put_line(i); 
+        end if;
+    end loop;
+end;
+/ 
+SET SERVEROUTPUT ON;
+DECLARE
+    count number:=0;
+BEGIN
+    for i in 1..10 loop
+        count:=count+i;
+    end loop;
+    
+    dbms_output.put_line('total count = ' || count);
+end;
+/
+
+DECLARE
+    count NUMBER := 0;
+BEGIN
+    FOR i IN 1..10 LOOP
+        count := count + i;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('total count = ' || count);
+END;
+/
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+    a NUMBER := 0;
+BEGIN
+    FOR i IN 1..10 LOOP
+        a := a + i;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('total count = ' || a);
+END;
+/ 
+
+declare 
+    a number:=0; 
+BEGIN
+    for i in 1..10 loop
+        if mod(i,2)=0 THEN 
+            a := a+i; 
+        end if;
+    end loop;
+    dbms_output.put_line('total evn count :' || a);
+end;
+/ 
+
+DECLARE
+    i number:=5;
+BEGIN
+    while i>=1 loop
+        dbms_output.put_line(i);
+        i := i - 1; 
+    end loop;
+end;
+/ 
+
+DECLARE
+BEGIN
+    for i in 1..10 loop 
+        if i = 5 THEN 
+            CONTINUE;
+        end if;
+        dbms_output.put_line(i);
+    end loop;
+    
+end;
+/
+
+multiplication: 
+
+DECLARE
+    a number:=3;
+BEGIN
+    for i in 1..10 loop 
+        dbms_output.put_line(a || 'x' || i || '=' || a*i);
+    end loop;
+end;
+/
+
+multi tables:
+
+BEGIN
+    for i in 1..10 loop 
+        for j in 1..10 loop 
+            dbms_output.put_line(i || 'x' || j || '=' || i*j);
+        end loop;
+    end loop;
+end;
+/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/

@@ -1,0 +1,217 @@
+EXCEPTION HANDELLING:
+
+
+ZERO_DIVIDE		Divide by zero
+NO_DATA_FOUND		No rows returned
+TOO_MANY_ROWS		SELECT INTO returns multiple rows
+VALUE_ERROR		Size/type mismatch
+INVALID_NUMBER		Invalid numeric conversion
+DUP_VAL_ON_INDEX	Duplicate value in unique column
+OTHERS			Handles all remaining errors
+=================================================================================
+declare 
+    a number := 10;
+    b number := 0;
+    c number;
+BEGIN
+    c := a/b;
+    dbms_output.put_line(c);
+exception 
+    when zero_divide THEN
+        DBMS_OUTPUT.put_line('cannot divided by zero');
+end; 
+
+
+declare 
+    a number := 10;
+    b number := 3;
+    c number;
+BEGIN
+    c := a/b;
+    dbms_output.put_line(c);
+exception 
+    when zero_divide THEN
+        DBMS_OUTPUT.put_line('cannot divided by zero');
+end; 
+
+declare 
+    a number := 10;
+    b number := 2;
+    c number;
+    d number(2);
+BEGIN
+    c := a/b;
+
+    d := 9999;
+    
+exception 
+    when zero_divide THEN
+        DBMS_OUTPUT.put_line('cannot divided by zero');
+    when OTHERS then 
+        dbms_output.put_line('value size is exceed');
+END; 
+
+
+declare 
+    bal number:= 10000;
+    wd number := 7000;
+    in_suff_bal EXCEPTION;
+BEGIN 
+    if wd > bal THEN
+        raise in_suff_bal;
+    end if;  
+    bal := bal-wd;
+    dbms_output.put_line('remaining amount :' || bal);
+
+EXCEPTION 
+    when in_suff_bal THEN 
+        dbms_output.put_line('balance is insufficent');
+end;
+/
+
+
+declare 
+    a number:= 10;
+    b number :=0;
+    c number;
+    d number(2);
+BEGIN
+    begin
+        c := a/b;
+        dbms_output.put_line(c);
+    EXCEPTION
+        when zero_divide then 
+        dbms_output.put_line('connot divide');
+    end;
+    begin 
+        d := 9999;
+        dbms_output.put_line(d);
+    EXCEPTION
+        when OTHERS THEN
+        dbms_output.put_line('values or exceed');
+    end;
+end;
+
+
+DECLARE
+q number:=5;
+price number := 2000;
+t_a number;
+BEGIN
+    t_a := q*price;
+    dbms_output.put_line(t_a);
+EXCEPTION 
+    when OTHERS then 
+    dbms_output.put_line('this is wrong');
+end;
+===========================================================================================
+REQUIRED STOCK EXCEPTION:
+
+declare
+q number := 5;
+s number := 10;
+in_suff_s EXCEPTION;
+BEGIN
+    if s > q then 
+        raise in_suff_s;
+    end if;
+    q := s-q;
+    dbms_output.put_line('remaining stock:'|| q);
+EXCEPTION
+    when in_suff_s THEN
+        dbms_output.put_line('required stock is not avaliable');
+end;
+=========================================================================================
+discount after amount:
+
+declare 
+a NUMBER := 5000;
+discount number := 10;
+dis_a number;
+total_a number;
+BEGIN
+    dis_a := (a*discount)/100;
+    dbms_output.put_line(dis_a);
+EXCEPTION
+when others then 
+    dbms_output.put_line('this formula error');
+end;end;
+==========================================================================================
+
+total bill:
+
+declare 
+a NUMBER := 5000;
+discount number := 10;
+dis_a number;
+total_a number;
+BEGIN
+    dis_a := (a*discount)/100;
+    total_a := a-dis_a;
+    dbms_output.put_line('total bill :' || total_a);
+EXCEPTION
+when others then 
+    dbms_output.put_line('this formula error');
+end;
+=============================================================================================
+
+-- TASK 6:
+    -- Handle divide by zero error
+    -- Hint:
+    -- Use predefined exception
+
+WHEN ______ THEN
+        DBMS_OUTPUT.PUT_LINE('____________');
+
+
+declare 
+    a number := 10;
+    b number := 0;
+    c number;
+BEGIN
+    c := a/b;
+    dbms_output.put_line(c);
+exception
+    when zero_divide then 
+        dbms_output.put_line('cannot divide');
+end;
+=================================================================================
+-- TASK 7:
+    -- Handle value size exceeded error
+    -- Hint:
+    -- Happens because customer_name size is small
+    -- =========================================
+
+    WHEN ______ THEN
+        DBMS_OUTPUT.PUT_LINE('____________');
+
+
+
+declare 
+    a number(2);
+BEGIN
+    a := 9999;
+    dbms_output.put_line(a);
+EXCEPTION
+    when value_error THEN
+        dbms_output.put_line('size is exceed');
+end;
+==================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
